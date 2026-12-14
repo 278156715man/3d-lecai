@@ -19,6 +19,32 @@
 - 前N（4–8 人）、定几码（3–8 码）可下拉切换，选中即重算
 - 双击 `启动_三合一.bat` 启动
 
+## 网页版（Streamlit，可在浏览器/手机上用）
+
+主文件：`胆码合尾跨度程序合并/乐彩3D三合一网页版.py`，依赖见根目录 `requirements.txt`。
+
+本地运行：
+
+```bat
+streamlit run "胆码合尾跨度程序合并\乐彩3D三合一网页版.py"
+```
+
+浏览器打开 http://localhost:8501 即可。
+
+云端部署（Streamlit Community Cloud，免费）：
+
+1. 打开 https://share.streamlit.io ，用 GitHub 账号登录
+2. 点 **Create app** → **Deploy a public app from GitHub**
+3. Repository 选 `278156715man/3d-lecai`，Branch 选 `main`
+4. **Main file path** 填 `胆码合尾跨度程序合并/乐彩3D三合一网页版.py`
+5. 点 **Deploy**，等 2–3 分钟，会给出一个 `https://xxx.streamlit.app` 网址，手机也能打开
+
+云端注意事项：
+
+- 云端服务器在境外，抓取 `bbs.17500.cn` 可能超时或被拒。**建议在本机抓取、生成榜单后 `git push` 同步数据**，网页端只做查看和计算。
+- 云端容器重启后，运行中新写入的 csv/xlsx 会丢失。仓库里提交过的数据不受影响。
+- 网页版与桌面版读写同一套数据文件，期号↔tid 映射、明细、台账格式完全一致。
+
 ## 计分规则（胆码3+1）
 
 - 三胆正确 8 分、两胆 5 分、一胆 2 分；独胆另加 4 分（全中最高 12 分）
